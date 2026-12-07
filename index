@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicia sesión en Esequibo - SIMFORG</title>
+  <style>
+    /* Reset y variables de diseño */
+    :root {
+      --primary-red: #dc2626;
+      --primary-red-hover: #b91c1c;
+      --bg-page: #f5f6f8;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+      --text-muted: #555555;
+      --link-blue: #2563eb;
+      --border-input: #d1d5db;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superior roja */
+    .top-navbar {
+      background-color: var(--primary-red);
+      height: 54px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 36px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .psuv-brand {
+      display: flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    /* Contenedor principal centrado */
+    .main-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    /* Tarjeta de Login */
+    .login-card {
+      background-color: var(--card-bg);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 12px;
+      padding: 36px 40px 42px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #eceef2;
+    }
+
+    /* Logo central ESIMFORG */
+    .logo-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    /* Formulario */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-control {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1px solid var(--border-input);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-control:focus {
+      border-color: #9ca3af;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+    }
+
+    /* Grupo de contraseña con botón de ojo integrado */
+    .password-group {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .password-group .input-control {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right: none;
+    }
+
+    .toggle-password-btn {
+      width: 46px;
+      background-color: #f3f4f6;
+      border: 1px solid var(--border-input);
+      border-left: 1px solid #e5e7eb;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1f2937;
+      transition: background-color 0.2s;
+    }
+
+    .toggle-password-btn:hover {
+      background-color: #e5e7eb;
+    }
+
+    /* Enlace ¿Has olvidado tu contraseña? */
+    .forgot-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+      margin-bottom: 24px;
+    }
+
+    .forgot-link {
+      font-size: 13px;
+      color: var(--link-blue);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+      color: #1d4ed8;
+    }
+
+    /* Botón Iniciar Sesión tipo píldora */
+    .btn-submit {
+      width: 100%;
+      height: 40px;
+      background-color: var(--primary-red);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--primary-red-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    /* Mensaje de alerta/error */
+    .alert-msg {
+      display: none;
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .top-navbar {
+        padding: 0 20px;
+      }
+      .login-card {
+        padding: 28px 22px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior institucional -->
+  <header class="top-navbar">
+    <div class="psuv-brand" title="PSUV">
+      <!-- Logo SVG estilo PSUV -->
+      <svg width="115" height="34" viewBox="0 0 180 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Texto PSUV inclinado -->
+        <text x="4" y="36" fill="#FFFFFF" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="34" letter-spacing="-1">PSUV</text>
+        <!-- Estrella sobre la U -->
+        <polygon points="91,4 93,9 98,9 94,12 95.5,17 91,14 86.5,17 88,12 84,9 89,9" fill="#FFFFFF"/>
+        <!-- Detalle bandera / ala derecha -->
+        <path d="M118 12 L152 12 L144 21 L115 21 Z" fill="#FACC15"/>
+        <path d="M115 21 L144 21 L137 29 L112 29 Z" fill="#1D4ED8"/>
+        <path d="M112 29 L137 29 L130 37 L109 37 Z" fill="#991B1B"/>
+        <!-- Subtítulo pequeño -->
+        <text x="12" y="46" fill="#FEE2E2" font-family="Arial, sans-serif" font-size="6.2" font-weight="bold" letter-spacing="0.4">PARTIDO SOCIALISTA UNIDO DE VENEZUELA</text>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Contenedor principal -->
+  <main class="main-container">
+    <section class="login-card" aria-label="Formulario de inicio de sesión">
+      
+      <!-- Logotipo central ESEQUIBO / SIMFORG -->
+      <div class="logo-wrapper">
+        <svg width="210" height="118" viewBox="0 0 260 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Silueta mapa Venezuela / Esequibo tricolor superior -->
+          <g transform="translate(52, 6)">
+            <!-- Fondo Azul -->
+            <path d="M35 28 C48 15, 75 10, 98 14 C112 16, 128 8, 138 14 C146 20, 144 38, 148 52 L115 58 L30 58 Z" fill="#1E40AF"/>
+            <!-- Franja Roja superior izquierda -->
+            <path d="M48 18 C68 8, 95 6, 118 12 C125 14, 132 10, 138 14 L132 34 C105 26, 72 28, 42 38 Z" fill="#DC2626"/>
+            <!-- Franja Amarilla / Esequibo derecha -->
+            <path d="M112 16 L138 14 C146 22, 145 42, 150 56 L112 56 Z" fill="#F59E0B"/>
+            <!-- Arco de estrellas blancas -->
+            <circle cx="66" cy="37" r="1.6" fill="#FFF"/>
+            <circle cx="74" cy="34" r="1.6" fill="#FFF"/>
+            <circle cx="83" cy="33" r="1.6" fill="#FFF"/>
+            <circle cx="92" cy="34" r="1.6" fill="#FFF"/>
+            <circle cx="100" cy="37" r="1.6" fill="#FFF"/>
+          </g>
+
+          <!-- Contenedor tipo placa redondeada para el texto -->
+          <rect x="26" y="60" width="208" height="66" rx="10" fill="#FFFFFF" stroke="#374151" stroke-width="3"/>
+          
+          <!-- Letra E -->
+          <text x="36" y="92" fill="#374151" font-family="Arial Black, sans-serif" font-weight="900" font-size="29">E</text>
+          
+          <!-- Letra S grande roja -->
+          <text x="61" y="109" fill="#DC2626" font-family="Arial Black, sans-serif" font-weight="900" font-size="54">S</text>
+          
+          <!-- Texto EQUIBO -->
+          <text x="103" y="91" fill="#374151" font-family="Arial Black, sans-serif" font-weight="900" font-size="25" letter-spacing="-0.5">EQUIBO</text>
+          
+          <!-- Texto IMFORG -->
+          <text x="105" y="109" fill="#DC2626" font-family="Arial Black, sans-serif" font-weight="900" font-size="17.5" letter-spacing="0.5">IMFORG</text>
+
+          <!-- Estrellas laterales -->
+          <polygon points="48,100 50,104 54,104 51,106.5 52,110 48,108 44,110 45,106.5 42,104 46,104" fill="#DC2626"/>
+          <polygon points="212,100 214,104 218,104 215,106.5 216,110 212,108 208,110 209,106.5 206,104 210,104" fill="#DC2626"/>
+
+          <!-- Subtexto inferior -->
+          <text x="130" y="120" text-anchor="middle" fill="#4B5563" font-family="Arial, sans-serif" font-size="5.6" font-weight="bold">SISTEMA INTEGRADO DE MONITOREO DE FORMACIÓN Y ORGANIZACIÓN</text>
+        </svg>
+      </div>
+
+      <!-- Alerta de validación -->
+      <div id="alertBox" class="alert-msg" role="alert"></div>
+
+      <!-- Formulario de acceso -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="username" class="form-label">Usuario</label>
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            class="input-control" 
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Contraseña</label>
+          <div class="password-group">
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              class="input-control" 
+              autocomplete="current-password"
+              required
+            >
+            <button 
+              type="button" 
+              id="togglePassword" 
+              class="toggle-password-btn" 
+              aria-label="Mostrar u ocultar contraseña"
+              title="Mostrar contraseña"
+            >
+              <!-- Icono Ojo Abierto -->
+              <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="forgot-wrapper">
+          <a href="#" id="forgotPasswordLink" class="forgot-link">¿Has olvidado tu contraseña?</a>
+        </div>
+
+        <button type="submit" class="btn-submit">Iniciar sesión</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginForm = document.getElementById('loginForm');
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const togglePasswordBtn = document.getElementById('togglePassword');
+      const eyeIcon = document.getElementById('eyeIcon');
+      const alertBox = document.getElementById('alertBox');
+      const forgotLink = document.getElementById('forgotPasswordLink');
+
+      // 1. Alternar visibilidad de la contraseña
+      togglePasswordBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        
+        // Cambiar el icono SVG del ojo
+        if (isPassword) {
+          eyeIcon.innerHTML = '<path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>';
+          togglePasswordBtn.title = 'Ocultar contraseña';
+        } else {
+          eyeIcon.innerHTML = '<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>';
+          togglePasswordBtn.title = 'Mostrar contraseña';
+        }
+      });
+
+      // 2. Acción de "¿Has olvidado tu contraseña?"
+      forgotLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Por favor, contacte al administrador municipal o soporte técnico de SIMFORG para restablecer sus credenciales.');
+      });
+
+      // 3. Envío del formulario y conexión hacia home.html
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const userValue = usernameInput.value.trim();
+        const passValue = passwordInput.value.trim();
+
+        if (!userValue || !passValue) {
+          alertBox.textContent = 'Por favor, ingrese su usuario y contraseña.';
+          alertBox.style.display = 'block';
+          return;
+        }
+
+        alertBox.style.display = 'none';
+
+        // Guardar sesión en localStorage para compartir datos entre páginas en GitHub Pages
+        localStorage.setItem('esequibo_usuario', userValue.toUpperCase());
+        localStorage.setItem('esequibo_sesion_activa', 'true');
+
+        // Redirigir a home.html (en el mismo directorio del repositorio)
+        window.location.href = 'home.html';
+      });
+    });
+  </script>
+</body>
+</html>
